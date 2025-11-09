@@ -1,0 +1,123 @@
+/* public/style.css */
+
+/* Setting the default font */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+}
+
+/* Custom scrollbar style for better aesthetics */
+.chat-area::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-area::-webkit-scrollbar-thumb {
+    background-color: #d1d5db;
+    border-radius: 4px;
+}
+.chat-area::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+
+/* Style for user messages */
+.user-message {
+    background-color: #3b82f6; /* Blue-500 */
+    color: white;
+    border-radius: 1rem 1rem 0.5rem 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+}
+
+/* Style for model messages */
+.model-message {
+    background-color: #ffffff;
+    color: #1f2937; /* Gray-800 */
+    border-radius: 1rem 1rem 1rem 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* --- OPTIMIZATION: Vertical Spacing (Minimal Reset) --- */
+
+/* Force vertical margins on all <p> to zero */
+.model-message p {
+    margin-top: 0 !important; 
+    margin-bottom: 0 !important; 
+    line-height: 1.4;
+}
+
+/* Base list container style (kept just in case marked.js still makes one for code blocks) */
+.model-message ul,
+.model-message ol {
+    margin: 0.5rem 0; 
+    padding-left: 1.5rem; 
+}
+
+/* Base list item style (kept just in case marked.js still makes one for code blocks) */
+.model-message li {
+    line-height: 1.4;      
+    overflow: hidden; 
+}
+
+/* General Cleanup: Ensure block elements don't leave extra margins */
+.model-message ul:first-child,
+.model-message ol:first-child {
+    margin-top: 0;
+}
+.model-message ul:last-child,
+.model-message ol:last-child {
+    margin-bottom: 0;
+}
+/* --- END MINIMAL RESET --- */
+
+
+/* --- LOADING INDICATOR ANIMATION (dot-pulse) --- */
+
+.dot-pulse {
+    /* Hide text so only dots are visible */
+    text-indent: -9999em; 
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #6b7280;
+    color: #6b7280;
+    box-shadow: 9999px 0 0 -5px;
+    animation: dotPulse 1.5s infinite linear;
+    animation-delay: 0.25s;
+    margin: 4px 0; 
+}
+.dot-pulse::before, .dot-pulse::after {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #6b7280;
+    color: #6b7280;
+}
+.dot-pulse::before {
+    box-shadow: 9999px 0 0 -5px;
+    animation: dotPulseBefore 1.5s infinite linear;
+    animation-delay: 0s;
+}
+@keyframes dotPulseBefore {
+    0% { box-shadow: 9999px 0 0 -5px; }
+    30% { box-shadow: 9999px 0 0 2px; }
+    60%, 100% { box-shadow: 9999px 0 0 -5px; }
+}
+
+.dot-pulse::after {
+    box-shadow: 10008px 0 0 -5px;
+    animation: dotPulseAfter 1.5s infinite linear;
+    animation-delay: 0.5s;
+}
+@keyframes dotPulse {
+    0% { box-shadow: 9999px 0 0 -5px; }
+    30% { box-shadow: 9999px 0 0 2px; }
+    60%, 100% { box-shadow: 9999px 0 0 -5px; }
+}
+@keyframes dotPulseAfter {
+    0% { box-shadow: 10008px 0 0 -5px; }
+    30% { box-shadow: 10008px 0 0 2px; }
+    60%, 100% { box-shadow: 10008px 0 0 -5px; }
+}
